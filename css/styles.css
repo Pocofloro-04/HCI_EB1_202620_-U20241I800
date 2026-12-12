@@ -1,0 +1,84 @@
+/* css/styles.css */
+/* ==========================================================================
+   PETROPERÚ Conecta - Hoja de estilos compartida
+   Regla 60-30-10:
+   - 60% Blanco (#FFFFFF / #F8FAFC)
+   - 30% Azul marino / Gris oscuro (#0F2537 / #1E293B)
+   - 10% Rojo institucional de alto contraste (#B91C1C)
+   Contraste mínimo verificado >= 4.5:1 en todos los estados.
+   ========================================================================== */
+
+:root {
+  --color-bg-main: #ffffff;
+  --color-bg-subtle: #f8fafc;
+  --color-navy: #0f2537;
+  --color-slate-dark: #1e293b;
+  --color-text-main: #0f172a;
+  --color-text-muted: #334155;
+  --color-border: #1e293b;
+  --color-border-light: #cbd5e1;
+  --color-red-primary: #b91c1c;
+  --color-red-hover: #991b1b;
+  --color-red-bg-soft: #fef2f2;
+  --color-success-bg: #ecfdf5;
+  --color-success-text: #065f46;
+  --color-success-border: #047857;
+  --color-focus: #0284c7;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+/* Modo Alto Contraste persistente */
+html.high-contrast {
+  --color-bg-main: #ffffff;
+  --color-bg-subtle: #ffffff;
+  --color-navy: #000000;
+  --color-slate-dark: #000000;
+  --color-text-main: #000000;
+  --color-text-muted: #000000;
+  --color-border: #000000;
+  --color-border-light: #000000;
+  --color-red-primary: #990000;
+  --color-red-hover: #660000;
+  --color-red-bg-soft: #ffffff;
+  --color-success-bg: #ffffff;
+  --color-success-text: #000000;
+  --color-success-border: #000000;
+  --color-focus: #0000cc;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.5;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--color-text-main);
+  background-color: var(--color-bg-main);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-main);
+  color: var(--color-text-main);
+}
+
+body.modo-accesible {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+/* Foco visible accesible con teclado */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
