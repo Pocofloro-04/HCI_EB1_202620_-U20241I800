@@ -1,0 +1,142 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PETROPERÚ Conecta | Abastecimiento en ruta</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado 30% Azul Marino -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <a href="index.html" class="brand-title">PETROPERÚ CONECTA</a>
+        <span class="status-badge" aria-label="Estado de conexión">Offline ✓</span>
+      </div>
+
+      <!-- Navegación compartida entre interfaces -->
+      <nav aria-label="Navegación entre perfiles" class="profile-nav">
+        <ul>
+          <li><a href="index.html" class="nav-link active" aria-current="page">Ruta</a></li>
+          <li><a href="empresas.html" class="nav-link">Empresas</a></li>
+          <li><a href="accesible.html" class="nav-link">Accesible</a></li>
+        </ul>
+      </nav>
+
+      <!-- Menú de sección Transportistas -->
+      <nav aria-label="Menú de ruta" class="section-nav">
+        <ul>
+          <li><a href="#estacion-ruta" class="section-link">Ruta</a></li>
+          <li><a href="#estacion-ruta" class="section-link">Precios</a></li>
+          <li><a href="#alerta-urgente" class="section-link">Alertas</a></li>
+          <li><a href="#btn-guardar-offline" class="section-link">Offline ✓</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Barra superior de accesibilidad persistente -->
+    <div class="a11y-toolbar" role="region" aria-label="Opciones de lectura y tamaño de letra">
+      <div class="container a11y-toolbar-inner">
+        <button type="button" id="btn-font-down" class="btn-a11y" aria-label="Reducir tamaño de letra">A-</button>
+        <button type="button" id="btn-font-up" class="btn-a11y" aria-label="Aumentar tamaño de letra">A+</button>
+        <button type="button" id="btn-high-contrast" class="btn-a11y" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="btn-read-aloud" class="btn-a11y" aria-pressed="false">Leer en voz alta</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal 60% Blanco -->
+  <main id="contenido-principal" class="container main-content">
+    <header class="page-header">
+      <h1>Abastecimiento en ruta</h1>
+      <p class="subtitle">Información operativa en tiempo real. Tú decides siempre dónde parar.</p>
+    </header>
+
+    <!-- Caja de estación -->
+    <section id="estacion-ruta" class="card" aria-labelledby="titulo-estacion">
+      <div class="card-header-flex">
+        <h2 id="titulo-estacion">Km 45 Panamericana Sur</h2>
+        <span class="badge-stock" role="status">Con stock ✓</span>
+      </div>
+
+      <div class="fuel-info" aria-label="Detalle de combustible">
+        <span class="fuel-type">Diésel B5 S-50</span>
+        <strong class="fuel-price">Diésel S/ 15.20</strong>
+      </div>
+
+      <div class="action-group">
+        <button type="button" id="btn-ver-ruta" class="btn btn-primary">Ver ruta</button>
+        <button type="button" id="btn-guardar-offline" class="btn btn-secondary">Guardar offline</button>
+      </div>
+
+      <p id="msg-offline" class="feedback-msg hidden" role="status" aria-live="polite">
+        Ruta guardada sin internet ✓
+      </p>
+
+      <div id="panel-ruta" class="route-details hidden" aria-live="polite">
+        <p><strong>Tramo:</strong> Panamericana Sur Km 45 — Acceso directo carril derecho.</p>
+        <p><strong>Tiempo estimado:</strong> 12 min desde tu ubicación actual.</p>
+      </div>
+    </section>
+
+    <!-- Caja ASISTENTE IA -->
+    <section id="bloque-ia" class="card card-ia" aria-labelledby="etiqueta-ia">
+      <div class="ia-header">
+        <span id="etiqueta-ia" class="ia-tag">ASISTENTE IA</span>
+        <span class="ia-note">Sugerencia simulada</span>
+      </div>
+
+      <h2 class="ia-title">Parada sugerida por ahorro y stock</h2>
+      <p class="ia-disclaimer">El conductor siempre decide dónde parar.</p>
+
+      <div class="action-group action-group-wrap">
+        <button type="button" id="btn-por-que" class="btn btn-secondary" aria-expanded="false" aria-controls="panel-por-que">
+          ¿Por qué?
+        </button>
+        <button type="button" id="btn-cambiar-filtro" class="btn btn-secondary" aria-expanded="false" aria-controls="panel-filtro">
+          Cambiar filtro
+        </button>
+        <button type="button" id="btn-desactivar-ia" class="btn btn-outline">
+          Desactivar IA
+        </button>
+      </div>
+
+      <div id="panel-por-que" class="ia-subpanel hidden" role="region" aria-label="Motivo de sugerencia">
+        <p><strong>Motivo:</strong> Precio más bajo y stock disponible en tu ruta actual hacia el sur, evitando desvíos mayores a 500 metros.</p>
+      </div>
+
+      <form id="panel-filtro" class="ia-subpanel hidden" aria-label="Filtrar sugerencia de estación">
+        <label for="select-filtro-ruta" class="form-label">Priorizar sugerencia por:</label>
+        <select id="select-filtro-ruta" name="filtro" class="form-control">
+          <option value="precio" selected>Precio más bajo</option>
+          <option value="cercania">Cercanía inmediata</option>
+          <option value="combustible">Tipo de combustible (Diésel / Gasohol)</option>
+        </select>
+        <p id="estado-filtro" class="filter-feedback" aria-live="polite">Filtro activo: Precio más bajo.</p>
+      </form>
+    </section>
+
+    <div id="panel-reactivar-ia" class="card hidden">
+      <p>Sugerencias de asistencia ocultas.</p>
+      <button type="button" id="btn-activar-ia" class="btn btn-secondary">Activar ASISTENTE IA</button>
+    </div>
+
+    <!-- Caja inferior de alerta urgente 10% Rojo -->
+    <aside id="alerta-urgente" class="alert-urgent" role="alert">
+      <strong>Alerta: Demora de 2 h en planta Lurín</strong>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>PETROPERÚ Conecta — Plataforma operativa de abastecimiento.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
