@@ -1,1 +1,180 @@
 
+<!-- accesible.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PETROPERÚ Conecta | Guía paso a paso</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="modo-accesible">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado compartido 30% Azul Marino -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <a href="index.html" class="brand-title">PETROPERÚ CONECTA</a>
+        <span class="status-badge">Guía Fácil</span>
+      </div>
+
+      <!-- Navegación compartida entre perfiles -->
+      <nav aria-label="Navegación entre perfiles" class="profile-nav">
+        <ul>
+          <li><a href="index.html" class="nav-link">Ruta</a></li>
+          <li><a href="empresas.html" class="nav-link">Empresas</a></li>
+          <li><a href="accesible.html" class="nav-link active" aria-current="page">Accesible</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Barra superior de accesibilidad persistente -->
+    <div class="a11y-toolbar" role="region" aria-label="Opciones de lectura y tamaño de letra">
+      <div class="container a11y-toolbar-inner">
+        <button type="button" id="btn-font-down" class="btn-a11y" aria-label="Reducir tamaño de letra">A-</button>
+        <button type="button" id="btn-font-up" class="btn-a11y" aria-label="Aumentar tamaño de letra">A+</button>
+        <button type="button" id="btn-high-contrast" class="btn-a11y" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="btn-read-aloud" class="btn-a11y" aria-pressed="false">Leer en voz alta</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal 60% Blanco -->
+  <main id="contenido-principal" class="container main-content accessible-flow">
+    <header class="page-header">
+      <h1 class="accessible-h1">Te guiamos paso a paso</h1>
+      <p class="subtitle">Sin palabras difíciles. Elige una de estas 3 opciones para empezar:</p>
+    </header>
+
+    <!-- Máximo 3 opciones principales por pantalla con mucho espacio -->
+    <section aria-label="Opciones principales" class="big-options-grid">
+      <button type="button" class="btn btn-big-choice" data-opcion="Elegir combustible">
+        Elegir combustible
+      </button>
+      <button type="button" class="btn btn-big-choice" data-opcion="Hacer trámite">
+        Hacer trámite
+      </button>
+      <button type="button" class="btn btn-big-choice" data-opcion="Ayuda">
+        Ayuda
+      </button>
+    </section>
+
+    <p id="estado-opcion-elegida" class="feedback-msg hidden" role="status" aria-live="polite"></p>
+
+    <!-- Caja ASISTENTE DE VOZ (con etiqueta ASISTENTE IA visible) -->
+    <section class="card card-ia" aria-labelledby="titulo-asistente-voz">
+      <div class="ia-header">
+        <span class="ia-tag">ASISTENTE IA</span>
+        <span id="titulo-asistente-voz" class="voice-badge">ASISTENTE DE VOZ</span>
+      </div>
+
+      <p class="accessible-lead">Cuéntanos qué vehículo o negocio tienes. Puedes hablar o escribirlo abajo:</p>
+
+      <div class="voice-controls">
+        <button type="button" id="btn-dictar-voz" class="btn btn-secondary btn-spacious">
+          Dictar con voz
+        </button>
+        <p id="estado-voz" class="voice-status" aria-live="polite">
+          Simulación lista: pulsa para dictar o usa el cuadro de texto.
+        </p>
+      </div>
+
+      <form id="form-vehiculo-accesible" class="accessible-form" novalidate>
+        <label for="input-vehiculo" class="form-label">O escribe aquí qué vehículo o equipo usas:</label>
+        <input
+          type="text"
+          id="input-vehiculo"
+          name="vehiculo"
+          class="form-control form-control-large"
+          value="Auto sedán 2020"
+        >
+
+        <!-- Confirmación antes de buscar -->
+        <div class="confirm-box" role="status" aria-live="polite">
+          <p class="confirm-text" id="texto-entendimos">Entendimos: Auto sedán 2020</p>
+        </div>
+
+        <div class="action-group spacious-actions">
+          <button type="button" id="btn-corregir" class="btn btn-outline btn-spacious">
+            Corregir
+          </button>
+          <button type="submit" id="btn-buscar-accesible" class="btn btn-primary btn-spacious">
+            Buscar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Caja Recomendación -->
+    <section id="caja-recomendacion" class="card" aria-labelledby="titulo-recomendacion">
+      <div class="ia-header">
+        <span class="ia-tag">ASISTENTE IA</span>
+        <span class="ia-note">Sugerencia para ti</span>
+      </div>
+
+      <h2 id="titulo-recomendacion">Recomendación</h2>
+      <p class="recommendation-highlight"><strong>Gasohol Regular · Apto para tu motor</strong></p>
+      <p class="plain-explanation">
+        <strong>¿Qué significa "Gasohol Regular"?</strong> Es la gasolina común de uso diario para autos particulares. Cuida el motor y rinde bien en ciudad y carretera.
+      </p>
+
+      <div class="action-group spacious-actions">
+        <button
+          type="button"
+          id="btn-ver-seguridad"
+          class="btn btn-secondary btn-spacious"
+          aria-expanded="false"
+          aria-controls="panel-seguridad"
+        >
+          Ver seguridad
+        </button>
+      </div>
+
+      <div id="panel-seguridad" class="ia-subpanel hidden" role="region" aria-label="Consejos de seguridad">
+        <h3>Consejos simples al cargar combustible:</h3>
+        <ul class="simple-list">
+          <li><strong>Apaga el motor</strong> antes de que el trabajador abra la tapa del tanque.</li>
+          <li><strong>No uses el celular</strong> cerca del surtidor mientras cargan el combustible.</li>
+          <li><strong>Pide tu boleta</strong> y revisa que el marcador empiece en cero (S/ 0.00).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Caja inferior Privacidad -->
+    <section class="card card-privacy" aria-labelledby="titulo-privacidad">
+      <h2 id="titulo-privacidad">Privacidad: ¿Quién puede ver mis datos?</h2>
+      <p class="plain-explanation">Toca el botón para leer cómo cuidamos tu información en palabras sencillas.</p>
+
+      <div class="action-group spacious-actions">
+        <button
+          type="button"
+          id="btn-ver-privacidad"
+          class="btn btn-outline btn-spacious"
+          aria-expanded="false"
+          aria-controls="panel-privacidad"
+        >
+          Ver explicación sencilla
+        </button>
+      </div>
+
+      <div id="panel-privacidad" class="ia-subpanel hidden" role="region" aria-label="Explicación de privacidad">
+        <p><strong>Tus datos son solo tuyos:</strong></p>
+        <ul class="simple-list">
+          <li>Nadie fuera de PETROPERÚ puede ver tu nombre, tu vehículo ni tus consultas.</li>
+          <li>No vendemos tu teléfono ni enviamos mensajes sin tu permiso.</li>
+          <li>El micrófono simulado no guarda grabaciones de tu voz.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>PETROPERÚ Conecta — Atención clara y segura para todos.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
